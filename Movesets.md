@@ -20,7 +20,6 @@ Arguments may be stored and loaded. This is useful for applications such as stor
 
 # Mob definitions
 Mob moveset definition jsons, under the namespace `combat_circle_movesets`, takes several parameters that define overall mob behavior:
-- a central `condition` may be defined, which must be fulfilled before the moveset is considered by the mob's moveset manager.
 - `mob_size` is a decimal that determines how "big" the mob is for spacing when pursuing. Defaults to the mob's width.
 - `encirclement_distance` is a decimal that determines how far the mob will stay from you while not actively attacking. The greater of this value and the target's attack range is taken, so that mobs prefer to stay at their normal distances, but will move out further to be safe. Defaults to 3 for melee and 6 for ranged.
 - `pursue_walk_speed` and `pursue_sprint_speed` determine how fast the mob will run into formation after reaching you or after attacking.
