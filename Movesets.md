@@ -25,6 +25,8 @@ Mob moveset definition jsons, under the namespace `combat_circle_movesets`, take
 - `pursue_walk_speed` and `pursue_sprint_speed` determine how fast the mob will run into formation after reaching you or after attacking.
 - `to_wipe` takes a series of fully qualified class names to be removed from the mob entirely. note that some mobs, such as skeletons, modify their own goals on the fly and thus resist this modification.
 - `moveset` takes an array of moveset factories to initialize.
+
+For an example of a mob definition, see [this file](https://github.com/Jackiecrazy/CombatCircle/blob/master/src/main/resources/data/combatcircle/combat_circle_movesets/testing.json).
 ## Moveset Factory
 A moveset factory provides some important information on how a mob should use a given moveset.
 
