@@ -32,12 +32,14 @@ Repeatedly scans for mobs nearby that fulfill particular criteria, operating on 
 Accepts
 - a list of actions `actions` to execute onto found entities.
 - a `hit_cooldown` integer that limits how often the effects in `actions` apply to entities. For example, setting this to 3 means a given entity can be affected once per 3 ticks. Defaults to 0 (once only).
-- a `selector` argument to find mobs. A selector argument takes the following parameters:
 - a `range` number argument that determines how far the mob should look.
 - a `width` number argument that determines how wide the mob should look.
 - a `filter` filter argument that determines how the scanned mobs are filtered out.
 - a `position` vector that determines where the search starts. 
 - a `vector` vector that determines where the projected hitbox should extend.
+- a `selector` argument to find mobs. 
+
+A selector argument takes the following parameters:
 - a sweep type enum `shape`. Supports the following shapes: NONE, CONE, CLEAVE, LINE, CIRCLE. 
 - NONE only checks the current target with conditions.
 - CONE searches in a conical area with horizontal angle of `width` (in degrees) and vertical angle of 40 degrees.
