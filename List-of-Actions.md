@@ -48,10 +48,45 @@ A selector argument takes the following parameters:
 - CIRCLE searches around the `position` in a sphere of radius `width`. `range` is ignored.
 # Instant Actions
 ### combatcircle:store_number
+Stores a number into the moveset user's persistent data.
+
+Accepts
+- a `value` parameter that will be written.
+- an `into` parameter that can be used to retrieve the number later.
 ### combatcircle:store_vector
+Stores a vector into the moveset user's persistent data.
+
+Accepts
+- a `value` parameter that will be written.
+- an `into` parameter that can be used to retrieve the vector later.
 ### combatcircle:store_entity
+Stores an entity into the moveset user's persistent data.
+
+Accepts
+- a `value` parameter that will be written.
+- an `into` parameter that can be used to retrieve the entity later.
 ### combatcircle:debug
+Prints the current performer and target into the console. Useful for debugging certain actions that change ownership.
 ### combatcircle:deal_damage
+Deals damage to the target.
+
+Accepts
+- an `amount` number argument that determines the amount of damage dealt.
+- a `damage_source`.
+
+Accepts lists of actions
+- under `on_hit` that is checked and run once regardless of whether the entity took any damage.
+- under `on_damage` that is checked and run once if the entity takes damage from the attack.
+- under `on_kill` that is checked and run once if the entity has less than 0 health or is otherwise dead after taking damage.
+
+The `damage_source` accepts the following parameters:
+- a `source`, defaults to the moveset owner.
+- a `proxy`, used to denote indirect damage such as through arrows. Defaults to the moveset owner.
+- a `typing`. Can be PHYSICAL, MAGICAL, or TRUE. Physical bypasses damage cooldown, magical additionally bypasses guardian thorns, shields, and armor, and true bypasses resistance, potions, enchantments, and doesn't sync velocity.
+- a `crit` condition. The damage will be treated as a critical hit if this resolves to true.
+- a `crit_damage` number argument, defaults to 1.5, and is applied to both health and posture damage on crit.
+- an `equip` item argument. Defaults to the main hand item.
+- a `posture_damage` number argument for use with Project: War Dance. This value overrides the weapon's value, if provided. Defaults to -1 (use item posture damage, or mob posture damage if neither exist)
 ### combatcircle:add_effect
 ### combatcircle:explode
 ### combatcircle:look_at
